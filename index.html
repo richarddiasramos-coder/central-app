@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha Central</title>
+<meta name="description" content="Fale uma vez. A Central organiza o seu dia.">
+<meta name="theme-color" content="#1F3A5F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Minha Central">
+<link rel="stylesheet" href="estilo.css">
+<script src="config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<div id="app" aria-live="polite"><p class="carregando">Abrindo a sua Central…</p></div>
+<div id="camada" hidden></div>
+<div id="aviso" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
