@@ -1,0 +1,42 @@
+{
+  "id": "casa-vitrine",
+  "nome": "Casa e Vitrine",
+  "cor": "#B0476B",
+  "boasVindas": "Fale o post, o afazer, o cardápio ou o que falta no mercado.",
+  "dicaFalar": "Ex.: \"postar o copo térmico na sexta\", \"jantar de hoje é macarrão\" ou \"comprar arroz\"",
+  "tipoPadrao": "afazer",
+  "tipos": [
+    { "id": "post", "nome": "Post", "plural": "Pauta da Vitrine", "emoji": "📸", "palavras": ["postar", "post", "reels", "reel", "story", "stories", "publicar", "video"], "futuro": true, "dataPadrao": "hoje", "statusInicial": "aberto" },
+    { "id": "afazer", "nome": "Afazer", "plural": "Afazeres", "emoji": "✅", "palavras": ["fazer", "lembrar", "arrumar", "levar", "buscar", "ligar", "marcar", "limpar"], "futuro": true, "statusInicial": "aberto" },
+    { "id": "cardapio", "nome": "Cardápio", "plural": "Cardápio", "emoji": "🍽️", "palavras": ["almoco", "jantar", "cardapio", "cafe da manha", "lanche"], "futuro": true, "dataPadrao": "hoje", "statusInicial": "aberto" },
+    { "id": "compra", "nome": "Mercado", "plural": "Lista do mercado", "emoji": "🛒", "palavras": ["comprar", "acabou", "falta", "mercado"], "usaData": false, "statusInicial": "aberto" }
+  ],
+  "acoes": {
+    "post": [ { "rotulo": "Postei", "status": "feito" }, { "rotulo": "Amanhã", "efeito": "adiar", "dias": 1 } ],
+    "afazer": [ { "rotulo": "Feito", "status": "feito" }, { "rotulo": "Amanhã", "efeito": "adiar", "dias": 1 } ],
+    "cardapio": [ { "rotulo": "Feito", "status": "feito" } ],
+    "compra": [ { "rotulo": "Comprei", "status": "feito" } ]
+  },
+  "config": [],
+  "numeros": [
+    { "rotulo": "Posts na semana", "formula": [ { "conta": "post", "periodo": "semana" } ] },
+    { "rotulo": "Afazeres abertos", "formula": [ { "conta": "afazer", "status": "aberto" } ] },
+    { "rotulo": "Itens no mercado", "formula": [ { "conta": "compra", "status": "aberto" } ] }
+  ],
+  "hoje": [
+    { "regra": "nodia", "tipos": ["post"], "texto": "Post de hoje: {titulo}" },
+    { "regra": "vence", "tipos": ["afazer"], "dias": 0, "texto": "Para hoje: {titulo}", "textoAtrasado": "Atrasado {quando}: {titulo}" },
+    { "regra": "nodia", "tipos": ["cardapio"], "texto": "Cardápio de hoje: {titulo}" }
+  ],
+  "parar": { "hora": "18:30", "pergunta": "O que fica para amanhã: post, casa ou mercado?" },
+  "ia": { "papel": "Você ajuda uma mãe que cuida da casa e de um perfil de achadinhos no Instagram. Seja prática e carinhosa.", "perguntaPadrao": "Monte meu dia de amanhã em 3 blocos: casa, post e mercado." },
+  "exemplos": [
+    { "tipo": "post", "titulo": "Copo térmico, reels na cozinha", "data": 0, "criado": -2 },
+    { "tipo": "post", "titulo": "Organizador de gaveta", "data": 2, "criado": -1 },
+    { "tipo": "afazer", "titulo": "Levar o caçula na vacina", "data": 1, "criado": -3 },
+    { "tipo": "afazer", "titulo": "Pagar a escola", "data": -1, "criado": -6 },
+    { "tipo": "cardapio", "titulo": "Jantar: macarrão com frango", "data": 0, "criado": 0 },
+    { "tipo": "compra", "titulo": "Arroz", "criado": 0 },
+    { "tipo": "compra", "titulo": "Biscoito para o lanche", "criado": 0 }
+  ]
+}

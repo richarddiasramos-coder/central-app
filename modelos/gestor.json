@@ -1,0 +1,42 @@
+{
+  "id": "gestor",
+  "nome": "Central do Gestor",
+  "cor": "#8A5A12",
+  "boasVindas": "Você fala uma vez. De manhã eu digo o que decidir e quem cobrar.",
+  "dicaFalar": "Ex.: \"proposta de 45 mil para a Transportes Alfa\" ou \"o Carlos prometeu o pedido para sexta\"",
+  "tipoPadrao": "decisao",
+  "tipos": [
+    { "id": "proposta", "nome": "Proposta", "plural": "Propostas", "emoji": "📄", "palavras": ["proposta", "orcamento", "cotacao"], "usaValor": true, "usaPessoa": true, "usaData": false, "statusInicial": "aberta",
+      "cobranca": "Oi {pessoa}, tudo bem? Conseguiu avaliar a proposta ({titulo})? Fico no aguardo para fecharmos." },
+    { "id": "promessa", "nome": "Prometeram para você", "plural": "Prometeram para você", "emoji": "🤝", "palavras": ["prometeu", "prometeram", "ficou de", "vai me mandar", "vai mandar", "me deve", "combinou"], "usaPessoa": true, "futuro": true, "dataPadrao": "+1", "statusInicial": "aberto",
+      "cobranca": "Oi {pessoa}, tudo bem? Passando para lembrar: {titulo}, que ficou para {quando}. Consegue me mandar hoje?" },
+    { "id": "decisao", "nome": "Decidir", "plural": "Para decidir", "emoji": "⚖️", "palavras": ["decidir", "decisao", "aprovar", "aprovacao", "definir"], "usaPessoa": true, "futuro": true, "statusInicial": "aberto" }
+  ],
+  "acoes": {
+    "proposta": [ { "rotulo": "Cobrei", "efeito": "tocar" }, { "rotulo": "Ganhou", "status": "ganha" }, { "rotulo": "Perdeu", "status": "perdida" } ],
+    "promessa": [ { "rotulo": "Recebi", "status": "feito" }, { "rotulo": "Cobrei", "efeito": "adiar", "dias": 2 } ],
+    "decisao": [ { "rotulo": "Decidido", "status": "feito" }, { "rotulo": "Amanhã", "efeito": "adiar", "dias": 1 } ]
+  },
+  "config": [
+    { "chave": "dias_parada", "rotulo": "Proposta parada depois de quantos dias", "padrao": "5" }
+  ],
+  "numeros": [
+    { "rotulo": "Propostas abertas", "formula": [ { "conta": "proposta", "status": "aberto" } ] },
+    { "rotulo": "Valor em aberto", "formato": "dinheiro", "formula": [ { "soma": "proposta", "status": "aberto" } ] },
+    { "rotulo": "Promessas vencidas", "formula": [ { "conta": "promessa", "status": "aberto", "atrasado": true } ], "alertaAbaixo": 0 }
+  ],
+  "hoje": [
+    { "regra": "vence", "tipos": ["decisao"], "dias": 0, "texto": "Decidir hoje: {titulo}", "textoAtrasado": "Decidir (pendente {quando}): {titulo}" },
+    { "regra": "vence", "tipos": ["promessa"], "dias": 0, "texto": "Cobrar {pessoa}: {titulo}", "textoAtrasado": "Cobrar {pessoa} (venceu {quando}): {titulo}", "cobrar": true },
+    { "regra": "parado", "tipos": ["proposta"], "dias": 5, "diasConfig": "dias_parada", "texto": "Proposta parada há {dias} dias: {titulo} ({pessoa})", "cobrar": true }
+  ],
+  "parar": { "hora": "18:30", "pergunta": "Alguém te prometeu algo hoje? Fala em uma frase." },
+  "ia": { "papel": "Você é o braço direito de um diretor comercial. Seja direto, sem enrolação.", "perguntaPadrao": "O que eu decido e quem eu cobro primeiro amanhã?" },
+  "exemplos": [
+    { "tipo": "proposta", "titulo": "Kit de abastecimento", "pessoa": "Transportes Alfa", "valor": 45000, "criado": -9, "atualizado": -7 },
+    { "tipo": "proposta", "titulo": "Contrato de manutenção", "pessoa": "Pedreira Serra Azul", "valor": 18500, "criado": -3, "atualizado": -2 },
+    { "tipo": "promessa", "titulo": "Pedido assinado", "pessoa": "Carlos", "data": -1, "criado": -4 },
+    { "tipo": "promessa", "titulo": "Planilha de faturamento", "pessoa": "Juliana", "data": 2, "criado": -1 },
+    { "tipo": "decisao", "titulo": "Aprovar desconto de 8% para a Alfa", "data": 0, "criado": -1 }
+  ]
+}

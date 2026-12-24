@@ -1,0 +1,42 @@
+{
+  "id": "imoveis",
+  "nome": "Central de Imóveis",
+  "cor": "#1F5FA8",
+  "boasVindas": "Fale o lead, a visita ou a captação. Eu lembro dos retornos em 3 e 7 dias.",
+  "dicaFalar": "Ex.: \"lead Marina quer alugar 2 quartos no Centro\" ou \"visita com o Paulo amanhã às 10\"",
+  "tipoPadrao": "lead",
+  "tipos": [
+    { "id": "lead", "nome": "Lead", "plural": "Leads", "emoji": "🙋", "palavras": ["lead", "interessado", "interessada", "procura", "procurando", "quer alugar", "quer comprar", "cliente"], "usaPessoa": true, "usaValor": true, "usaData": false, "seguimento": [3, 7], "statusInicial": "aberto",
+      "cobranca": "Oi {pessoa}! Passando para saber se você ainda procura imóvel. Separei umas opções, posso te mandar?" },
+    { "id": "visita", "nome": "Visita", "plural": "Visitas", "emoji": "🏠", "palavras": ["visita", "visitar", "mostrar", "mostrei"], "usaPessoa": true, "futuro": true, "dataPadrao": "hoje", "statusInicial": "aberto" },
+    { "id": "imovel", "nome": "Captação", "plural": "Captações", "emoji": "🔑", "palavras": ["captei", "captacao", "captar", "proprietario", "proprietaria", "imovel novo"], "usaPessoa": true, "usaValor": true, "usaData": false, "statusInicial": "aberto" }
+  ],
+  "acoes": {
+    "lead": [ { "rotulo": "Retornei", "efeito": "seguir" }, { "rotulo": "Fechou", "status": "ganho" }, { "rotulo": "Desistiu", "status": "perdido" } ],
+    "visita": [ { "rotulo": "Feita", "status": "feito" }, { "rotulo": "Remarcar p/ amanhã", "efeito": "adiar", "dias": 1 } ],
+    "imovel": [ { "rotulo": "Anunciado", "status": "feito" } ]
+  },
+  "config": [
+    { "chave": "dias_parado", "rotulo": "Captação parada depois de quantos dias", "padrao": "7" }
+  ],
+  "numeros": [
+    { "rotulo": "Leads em aberto", "formula": [ { "conta": "lead", "status": "aberto" } ] },
+    { "rotulo": "Retornos atrasados", "formula": [ { "conta": "lead", "status": "aberto", "atrasado": true } ], "alertaAbaixo": 0 },
+    { "rotulo": "Visitas na semana", "formula": [ { "conta": "visita", "periodo": "semana" } ] },
+    { "rotulo": "Captações no mês", "formula": [ { "conta": "imovel", "periodo": "mes" } ] }
+  ],
+  "hoje": [
+    { "regra": "nodia", "tipos": ["visita"], "texto": "Visita hoje: {titulo}" },
+    { "regra": "retorno", "tipos": ["lead"], "texto": "Retornar para {pessoa}: {titulo}", "cobrar": true },
+    { "regra": "parado", "tipos": ["imovel"], "dias": 7, "diasConfig": "dias_parado", "texto": "Captação parada há {dias} dias: {titulo}" }
+  ],
+  "parar": { "hora": "18:30", "pergunta": "Teve lead, visita ou retorno hoje que ainda não lançou?" },
+  "ia": { "papel": "Você é um assistente de corretor de imóveis em Jacareí/SP. Ajude a priorizar retornos e visitas.", "perguntaPadrao": "Quais 3 leads eu retorno primeiro hoje e o que eu falo?" },
+  "exemplos": [
+    { "tipo": "lead", "titulo": "Quer alugar 2 quartos no Centro", "pessoa": "Marina", "valor": 1800, "criado": -3, "proximo": 0 },
+    { "tipo": "lead", "titulo": "Procura casa com quintal", "pessoa": "Rogério", "criado": -1, "proximo": 2 },
+    { "tipo": "lead", "titulo": "Quer comprar apartamento até 300 mil", "pessoa": "Tânia", "valor": 300000, "criado": -8, "proximo": -1, "etapa": 1 },
+    { "tipo": "visita", "titulo": "Apto 2 quartos, Jardim Flórida", "pessoa": "Paulo", "data": 0, "criado": -2 },
+    { "tipo": "imovel", "titulo": "Casa 3 quartos, Parque Brasil", "pessoa": "Sr. Almeida", "valor": 2200, "criado": -10, "atualizado": -9 }
+  ]
+}
