@@ -6,35 +6,305 @@
   "dicaFalar": "Ex.: \"gastei 45 reais no mercado\" ou \"conta de luz de 120 reais vence dia 10\"",
   "tipoPadrao": "gasto",
   "tipos": [
-    { "id": "gasto", "nome": "Gasto", "plural": "Gastos", "emoji": "💸", "palavras": ["gastei", "paguei", "comprei", "gasto", "gastou"], "usaValor": true, "dataPadrao": "hoje", "statusInicial": "feito" },
-    { "id": "conta", "nome": "Conta a pagar", "plural": "Contas a pagar", "emoji": "🧾", "palavras": ["conta", "boleto", "vence", "vencimento", "fatura", "parcela", "prestacao"], "usaValor": true, "futuro": true, "statusInicial": "aberto" },
-    { "id": "guardado", "nome": "Guardado", "plural": "Guardado", "emoji": "🐷", "palavras": ["guardei", "guardar", "poupanca", "separei", "reserva"], "usaValor": true, "dataPadrao": "hoje", "statusInicial": "feito" }
+    {
+      "id": "gasto",
+      "nome": "Gasto",
+      "plural": "Gastos",
+      "emoji": "💸",
+      "palavras": [
+        "gastei",
+        "paguei",
+        "comprei",
+        "gasto",
+        "gastou"
+      ],
+      "usaValor": true,
+      "dataPadrao": "hoje",
+      "statusInicial": "feito"
+    },
+    {
+      "id": "conta",
+      "nome": "Conta a pagar",
+      "plural": "Contas a pagar",
+      "emoji": "🧾",
+      "palavras": [
+        "conta",
+        "boleto",
+        "vence",
+        "vencimento",
+        "fatura",
+        "parcela",
+        "prestacao"
+      ],
+      "usaValor": true,
+      "futuro": true,
+      "statusInicial": "aberto"
+    },
+    {
+      "id": "guardado",
+      "nome": "Guardado",
+      "plural": "Guardado",
+      "emoji": "🐷",
+      "palavras": [
+        "guardei",
+        "guardar",
+        "poupanca",
+        "separei",
+        "reserva"
+      ],
+      "usaValor": true,
+      "dataPadrao": "hoje",
+      "statusInicial": "feito"
+    }
   ],
   "acoes": {
-    "conta": [ { "rotulo": "Paguei", "status": "feito", "efeito": "virar", "tipo": "gasto" }, { "rotulo": "Amanhã", "efeito": "adiar", "dias": 1 } ]
+    "conta": [
+      {
+        "rotulo": "Paguei",
+        "status": "feito",
+        "efeito": "virar",
+        "tipo": "gasto"
+      },
+      {
+        "rotulo": "Amanhã",
+        "efeito": "adiar",
+        "dias": 1
+      }
+    ]
   },
   "config": [
-    { "chave": "renda", "rotulo": "Quanto entra por mês (R$)", "padrao": "3000" },
-    { "chave": "guardar_pct", "rotulo": "Quanto guardar todo mês (%)", "padrao": "10" }
+    {
+      "chave": "renda",
+      "rotulo": "Quanto entra por mês (R$)",
+      "padrao": "3000"
+    },
+    {
+      "chave": "guardar_pct",
+      "rotulo": "Quanto guardar todo mês (%)",
+      "padrao": "10"
+    }
   ],
   "numeros": [
-    { "rotulo": "Ainda posso gastar este mês", "formato": "dinheiro", "alertaAbaixo": 0,
-      "formula": [ { "config": "renda" }, { "menos": { "soma": "gasto", "periodo": "mes" } }, { "menos": { "soma": "conta", "periodo": "mes", "status": "aberto" } }, { "menos": { "pct": "guardar_pct", "de": { "config": "renda" } } } ] },
-    { "rotulo": "Gastei este mês", "formato": "dinheiro", "formula": [ { "soma": "gasto", "periodo": "mes" } ] },
-    { "rotulo": "Guardei este mês", "formato": "dinheiro", "formula": [ { "soma": "guardado", "periodo": "mes" } ], "meta": { "pct": "guardar_pct", "de": { "config": "renda" } } }
+    {
+      "rotulo": "Ainda posso gastar este mês",
+      "formato": "dinheiro",
+      "alertaAbaixo": 0,
+      "formula": [
+        {
+          "config": "renda"
+        },
+        {
+          "menos": {
+            "soma": "gasto",
+            "periodo": "mes"
+          }
+        },
+        {
+          "menos": {
+            "soma": "conta",
+            "periodo": "mes",
+            "status": "aberto"
+          }
+        },
+        {
+          "menos": {
+            "pct": "guardar_pct",
+            "de": {
+              "config": "renda"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rotulo": "Gastei este mês",
+      "formato": "dinheiro",
+      "formula": [
+        {
+          "soma": "gasto",
+          "periodo": "mes"
+        }
+      ]
+    },
+    {
+      "rotulo": "Guardei este mês",
+      "formato": "dinheiro",
+      "formula": [
+        {
+          "soma": "guardado",
+          "periodo": "mes"
+        }
+      ],
+      "meta": {
+        "pct": "guardar_pct",
+        "de": {
+          "config": "renda"
+        }
+      }
+    }
+  ],
+  "paineis": [
+    {
+      "titulo": "Resumo do mês",
+      "tipo": "linhas",
+      "linhas": [
+        {
+          "rotulo": "Entra no mês",
+          "formato": "dinheiro",
+          "formula": [
+            {
+              "config": "renda"
+            }
+          ]
+        },
+        {
+          "rotulo": "Gastei",
+          "formato": "dinheiro",
+          "formula": [
+            {
+              "soma": "gasto",
+              "periodo": "mes"
+            }
+          ]
+        },
+        {
+          "rotulo": "Contas que faltam pagar",
+          "formato": "dinheiro",
+          "formula": [
+            {
+              "soma": "conta",
+              "periodo": "mes",
+              "status": "aberto"
+            }
+          ]
+        },
+        {
+          "rotulo": "Guardei",
+          "formato": "dinheiro",
+          "formula": [
+            {
+              "soma": "guardado",
+              "periodo": "mes"
+            }
+          ]
+        },
+        {
+          "rotulo": "Falta guardar este mês",
+          "formato": "dinheiro",
+          "formula": [
+            {
+              "pct": "guardar_pct",
+              "de": {
+                "config": "renda"
+              }
+            },
+            {
+              "menos": {
+                "soma": "guardado",
+                "periodo": "mes"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Contas a vencer",
+      "tipo": "lista",
+      "tipos": [
+        "conta"
+      ],
+      "status": "aberto",
+      "campo": "data",
+      "ateDias": 30,
+      "texto": "{titulo}, R$ {valor}",
+      "max": 8,
+      "vazio": "Nenhuma conta nos próximos 30 dias."
+    }
   ],
   "hoje": [
-    { "regra": "vence", "tipos": ["conta"], "dias": 3, "texto": "Conta vence {quando}: {titulo}, R$ {valor}", "textoAtrasado": "Conta atrasada {quando}: {titulo}, R$ {valor}" },
-    { "regra": "meta", "aPartirDoDia": 5, "meta": { "pct": "guardar_pct", "de": { "config": "renda" } }, "feito": { "soma": "guardado", "periodo": "mes" }, "texto": "Separar {falta} para guardar este mês (meta {meta})" }
+    {
+      "regra": "vence",
+      "tipos": [
+        "conta"
+      ],
+      "dias": 3,
+      "texto": "Conta vence {quando}: {titulo}, R$ {valor}",
+      "textoAtrasado": "Conta atrasada {quando}: {titulo}, R$ {valor}"
+    },
+    {
+      "regra": "meta",
+      "aPartirDoDia": 5,
+      "meta": {
+        "pct": "guardar_pct",
+        "de": {
+          "config": "renda"
+        }
+      },
+      "feito": {
+        "soma": "guardado",
+        "periodo": "mes"
+      },
+      "texto": "Separar {falta} para guardar este mês (meta {meta})"
+    }
   ],
-  "parar": { "hora": "18:30", "pergunta": "Gastou alguma coisa hoje que ainda não me contou?" },
-  "ia": { "papel": "Você é uma ajudante de finanças da casa, paciente e simples. Fale como para uma senhora que não gosta de termos difíceis.", "perguntaPadrao": "Como estou neste mês e onde posso economizar?" },
+  "parar": {
+    "hora": "18:30",
+    "pergunta": "Gastou alguma coisa hoje que ainda não me contou?"
+  },
+  "ia": {
+    "papel": "Você é uma ajudante de finanças da casa, paciente e simples. Fale como para uma senhora que não gosta de termos difíceis.",
+    "perguntaPadrao": "Como estou neste mês e onde posso economizar?"
+  },
   "exemplos": [
-    { "tipo": "gasto", "titulo": "Mercado", "valor": 186.4, "data": -2, "criado": -2 },
-    { "tipo": "gasto", "titulo": "Farmácia", "valor": 52.9, "data": -1, "criado": -1 },
-    { "tipo": "gasto", "titulo": "Padaria", "valor": 18, "data": 0, "criado": 0 },
-    { "tipo": "conta", "titulo": "Conta de luz", "valor": 128.35, "data": 2, "criado": -5 },
-    { "tipo": "conta", "titulo": "Internet", "valor": 99.9, "data": 9, "criado": -5 },
-    { "tipo": "guardado", "titulo": "Poupança", "valor": 100, "data": -3, "criado": -3 }
+    {
+      "tipo": "gasto",
+      "titulo": "Mercado",
+      "valor": 186.4,
+      "data": -2,
+      "criado": -2
+    },
+    {
+      "tipo": "gasto",
+      "titulo": "Farmácia",
+      "valor": 52.9,
+      "data": -1,
+      "criado": -1
+    },
+    {
+      "tipo": "gasto",
+      "titulo": "Padaria",
+      "valor": 18,
+      "data": 0,
+      "criado": 0
+    },
+    {
+      "tipo": "conta",
+      "titulo": "Conta de luz",
+      "valor": 128.35,
+      "data": 2,
+      "criado": -5
+    },
+    {
+      "tipo": "conta",
+      "titulo": "Internet",
+      "valor": 99.9,
+      "data": 9,
+      "criado": -5
+    },
+    {
+      "tipo": "guardado",
+      "titulo": "Poupança",
+      "valor": 100,
+      "data": -3,
+      "criado": -3
+    },
+    {
+      "tipo": "conta",
+      "titulo": "Água",
+      "valor": 64.2,
+      "data": 16,
+      "criado": -4
+    }
   ]
 }
