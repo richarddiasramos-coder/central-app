@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A1412">
+<title>Central</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<script>
+// Só abre a porta: nenhum dado mora aqui. Quem não é o dono cai no aviso de acesso do Claude.
+const CENTRAL = 'https://claude.ai/artifact/92m4kzDQMMU9pwx5eZw4WK';
+// ?app vem do ícone instalado (start_url do manifest); no navegador comum mostra o botão de instalar.
+const peloIcone = new URLSearchParams(location.search).has('app') || matchMedia('(display-mode: standalone)').matches;
+if (peloIcone) location.replace(CENTRAL);
+</script>
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;background:#0A1412;color:#FAFEFC;font:17px/1.5 system-ui,sans-serif;text-align:center}
+img{width:112px;height:112px;border-radius:28px}
+h1{font-size:28px;font-weight:600;margin:0}
+p{margin:0;max-width:20em;color:#D3E0DA}
+a,button{font:inherit;font-weight:600;min-height:52px;min-width:240px;border-radius:99px;box-sizing:border-box;display:grid;place-items:center;text-decoration:none;cursor:pointer}
+button{border:0;background:#3FF0B2;color:#06251B}
+a{border:1px solid #6F8A80;color:#FAFEFC}
+[hidden]{display:none}
+:focus-visible{outline:3px solid #FAFEFC;outline-offset:3px}
+</style>
+</head>
+<body>
+<img src="icone-192.png" alt="">
+<h1>Central</h1>
+<p id="dica">Para pôr o ícone na tela: três pontinhos do Chrome, Adicionar à tela inicial, Instalar.</p>
+<button id="instalar" type="button" hidden>Instalar o ícone</button>
+<a id="abrir" href="https://claude.ai/artifact/92m4kzDQMMU9pwx5eZw4WK">Abrir a Central</a>
+<script>
+const $ = id => document.getElementById(id);
+let convite;
+if (peloIcone) $('dica').textContent = 'Abrindo. Se não abrir sozinha, toque no botão.';
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); convite = e;
+  $('instalar').hidden = false;
+  $('dica').textContent = 'Um toque e a Central vira ícone na tela do celular.';
+});
+$('instalar').addEventListener('click', async () => {
+  if (!convite) return;
+  convite.prompt(); await convite.userChoice; convite = null;
+  $('instalar').hidden = true;
+});
+addEventListener('appinstalled', () => { $('dica').textContent = 'Pronto. Procure o ícone Central na tela do celular.'; });
+</script>
+</body>
+</html>
