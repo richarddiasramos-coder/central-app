@@ -254,6 +254,45 @@ export function montarHoje(modelo, itens, config, hoje, max = 3) {
   return { itens: saida.slice(0, max), total: saida.length };
 }
 
+// ---------- painéis (resumo do mês, lista, semana) ----------
+const DIAS_SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+export const rotuloDia = (d, hoje) => {
+  const n = difDias(d, hoje);
+  if (n === 0) return 'Hoje';
+  if (n === 1) return 'Amanhã';
+  const x = deIso(d); return DIAS_SEM[x.getDay()] + ' ' + pad(x.getDate()) + '/' + pad(x.getMonth() + 1);
+};
+
+export function montarPaineis(modelo, itens, config, hoje) {
+  const vivos = itens.filter(it => it.status !== 'arquivado');
+  return (modelo.paineis || []).map(p => {
+    const tipos = [].concat(p.tipos || []);
+    const doTipo = vivos.filter(it => !tipos.length || tipos.includes(it.tipo));
+    if (p.tipo === 'linhas') {
+      const ns = numeros({ numeros: p.linhas }, vivos, config, hoje);
+      return { ...p, linhas: ns.map((n, i) => ({ rotulo: n.rotulo, valor: n.texto, alerta: n.alerta, destaque: !!p.linhas[i].destaque })) };
+    }
+    if (p.tipo === 'lista') {
+      const campo = p.campo || 'data';
+      let l = doTipo.filter(it => p.status !== 'aberto' || aberto(it));
+      if (p.ateDias != null) l = l.filter(it => it[campo] && difDias(it[campo], hoje) <= p.ateDias);
+      l.sort((a, b) => String(a[campo] || '9').localeCompare(String(b[campo] || '9')) || String(b.criado).localeCompare(String(a.criado)));
+      const max = p.max || 6;
+      return { ...p, total: l.length, linhas: l.slice(0, max).map(it => ({ id: it.id, texto: preencher(p.texto || '{titulo}', it, hoje), quando: it[campo] ? quando(it[campo], hoje) : (p.semData || ''), atrasado: !!(it[campo] && it[campo] < hoje) })) };
+    }
+    if (p.tipo === 'semana') {
+      const dias = [];
+      for (let i = 0; i < (p.dias || 7); i++) {
+        const d = somaDias(hoje, i);
+        const doDia = doTipo.filter(it => String(it.data).slice(0, 10) === d).map(it => ({ id: it.id, texto: preencher(p.texto || '{titulo}', it, hoje), feito: !aberto(it) }));
+        if (doDia.length || !p.soComItens) dias.push({ data: d, rotulo: rotuloDia(d, hoje), itens: doDia });
+      }
+      return { ...p, dias };
+    }
+    return { ...p };
+  });
+}
+
 export function cobranca(modelo, it, hoje) {
   const tipo = modelo.tipos.find(t => t.id === it.tipo) || {};
   return tipo.cobranca ? preencher(tipo.cobranca, { ...it, pessoa: it.pessoa || 'tudo bem' }, hoje) : '';

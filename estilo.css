@@ -88,3 +88,19 @@ button:disabled { opacity: .5; }
 .modelos { display: grid; gap: 10px; margin-top: 18px; text-align: left; }
 .modelos a { display: block; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 14px 16px; color: var(--texto); text-decoration: none; }
 .modelos a b { display: block; color: var(--cor); }
+
+/* painéis: resumo, lista, semana */
+.painel h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.painel .linha { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 1px solid var(--linha); width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; font: inherit; color: inherit; text-align: left; }
+.painel .linha:first-of-type { border-top: 0; }
+.painel .linha small { color: var(--suave); white-space: nowrap; }
+.painel .linha small.atraso, .painel .linha.alerta b { color: var(--alerta); }
+.painel .linha.destaque { font-weight: 700; font-size: 1.08rem; }
+.painel .dia { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--linha); }
+.painel .dia:first-of-type { border-top: 0; }
+.painel .dia .rot { width: 78px; flex: none; font-weight: 600; font-size: .9rem; padding-top: 2px; }
+.painel .dia .conteudo { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.painel .clicavel { background: none; border: 0; padding: 2px 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.painel .clicavel.feito { text-decoration: line-through; color: var(--suave); }
+.painel .clicavel.vago { color: var(--suave); }
+.painel .clicavel.vago span { color: var(--ok); font-weight: 700; margin-left: 4px; }

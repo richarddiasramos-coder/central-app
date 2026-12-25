@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para abrir rápido e sem internet. Dados do Google nunca passam por aqui.
-const VERSAO = 'central-v1';
+const VERSAO = 'central-v2';
 const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'app.js', 'motor.js', 'dados.js', 'config.js', 'manifest.webmanifest',
   'icones/icone.svg', 'icones/icone-192.png', 'icones/icone-512.png',
   'modelos/financas.json', 'modelos/imoveis.json', 'modelos/casa-vitrine.json', 'modelos/gestor.json'];

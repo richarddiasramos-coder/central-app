@@ -3,7 +3,7 @@ import * as M from './motor.js';
 import { criarRepo, pedirLogin, logado, sair, gisPronto, linkPlanilha, ls, NOME_PLANILHA } from './dados.js';
 
 const CFG = window.CENTRAL_CONFIG || {};
-const VERSAO = '1.0 · 24/12/2026';
+const VERSAO = '1.1 · 25/12/2026';
 const MODELOS = [
   { id: 'financas', nome: 'Minhas Finanças', para: 'gastos por voz, quanto ainda posso gastar, aviso de vencimento e guardar 10%' },
   { id: 'imoveis', nome: 'Central de Imóveis', para: 'lead vira card, retorno em 3 e 7 dias, visitas do dia' },
@@ -90,6 +90,7 @@ function render() {
   const h = hoje(), cfg = cfgAtual(), itens = repo.itens.filter(i => i.status !== 'arquivado');
   const hj = M.montarHoje(modelo, itens, cfg, h);
   const ns = M.numeros(modelo, itens, cfg, h);
+  const pns = M.montarPaineis(modelo, itens, cfg, h);
   const pend = repo.pendentes();
   const pil = repo.modo === 'teste' ? '<span class="pilula teste">Modo teste</span>'
     : !navigator.onLine ? '<span class="pilula fora">Sem internet</span>'
@@ -121,6 +122,8 @@ function render() {
 
   ${ns.length ? '<div class="numeros">' + ns.map(n => `<div class="numero ${n.alerta ? 'alerta' : ''}"><div class="v">${esc(n.texto)}</div><div class="r">${esc(n.rotulo)}${n.metaTexto ? ' · meta ' + esc(n.metaTexto) : ''}</div>${n.meta ? `<div class="barra"><i style="width:${Math.max(0, Math.min(100, n.valor / n.meta * 100)).toFixed(0)}%"></i></div>` : ''}</div>`).join('') + '</div>' : ''}
 
+  ${pns.map((p, pi) => painel(p, pi)).join('')}
+
   <div class="cartao"><div class="abas">${modelo.tipos.map(t => `<button data-aba="${t.id}" class="${t.id === aba ? 'on' : ''}">${t.emoji || ''} ${esc(t.plural || t.nome)}</button>`).join('')}</div>
     ${lista(itens.filter(i => i.tipo === aba), h)}
     <button class="mais" id="novo">+ Adicionar ${esc((modelo.tipos.find(t => t.id === aba) || {}).nome || '')}</button>
@@ -137,6 +140,7 @@ function render() {
   $('#verMais') && ($('#verMais').onclick = () => verTodosHoje());
   document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => { aba = b.dataset.aba; render(); });
   document.querySelectorAll('[data-abrir]').forEach(b => b.onclick = () => abrirItem(b.dataset.abrir));
+  document.querySelectorAll('[data-novo-dia]').forEach(b => { const [pi, d] = b.dataset.novoDia.split('|'); const tp = [].concat(pns[+pi].tipos || [])[0]; b.onclick = () => confirmar({ tipo: tp, titulo: '', valor: '', data: d, pessoa: '' }); });
   ligarBotoesHoje(hj.itens);
   if (parar) {
     $('#pararFalar').onclick = () => ouvir(responderParar);
@@ -145,6 +149,21 @@ function render() {
 }
 
 const ICONE_MIC = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>';
+
+function painel(p, pi) {
+  let corpo = '';
+  if (p.tipo === 'linhas') corpo = p.linhas.map(l => `<div class="linha ${l.destaque ? 'destaque' : ''} ${l.alerta ? 'alerta' : ''}"><span>${esc(l.rotulo)}</span><b>${esc(l.valor)}</b></div>`).join('');
+  if (p.tipo === 'lista') corpo = p.linhas.length
+    ? p.linhas.map(l => `<button class="linha clicavel" data-abrir="${esc(l.id)}"><span>${esc(l.texto)}</span><small class="${l.atrasado ? 'atraso' : ''}">${esc(l.quando)}</small></button>`).join('')
+      + (p.total > p.linhas.length ? `<p class="vazio">+ ${p.total - p.linhas.length} na lista abaixo</p>` : '')
+    : `<p class="vazio">${esc(p.vazio || 'Nada por aqui.')}</p>`;
+  if (p.tipo === 'semana') corpo = p.dias.length
+    ? p.dias.map(d => `<div class="dia"><div class="rot">${esc(d.rotulo)}</div><div class="conteudo">${d.itens.length
+        ? d.itens.map(it => `<button class="clicavel ${it.feito ? 'feito' : ''}" data-abrir="${esc(it.id)}">${esc(it.texto)}</button>`).join('')
+        : `<button class="clicavel vago" data-novo-dia="${pi}|${d.data}">${esc(p.vazio || '—')} <span>+</span></button>`}</div></div>`).join('')
+    : `<p class="vazio">${esc(p.vazio || 'Nada por aqui.')}</p>`;
+  return `<div class="cartao painel"><h2>${esc(p.titulo)}</h2>${corpo}</div>`;
+}
 
 function botoesHoje(x, i) {
   if (!x.item) return '';
